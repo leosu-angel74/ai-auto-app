@@ -656,13 +656,13 @@
             <div class="hero-banner">
                 <div class="badge-pill">🔧 국가기술자격 필기 대비</div>
                 <h1 class="hero-title">자동차정비기능사<br><span>핵심 기출 퀴즈</span></h1>
-                <p class="hero-desc">기관·섀시·전기·안전관리 핵심 5문제!<br>스마트폰으로 한 손으로 가볍게 풀어보세요.</p>
+                <p class="hero-desc">기관·섀시·전기·안전 핵심 7문제!<br>스마트폰으로 한 손으로 가볍게 풀어보세요.</p>
             </div>
 
             <div class="info-card">
                 <div class="info-item">
                     <span class="step-num">1</span>
-                    <span>실전 4지선다 <strong>총 5문제</strong> (문제당 20점)</span>
+                    <span>실전 4지선다 <strong>총 7문제</strong> (100점 만점 환산)</span>
                 </div>
                 <div class="info-item">
                     <span class="step-num">2</span>
@@ -670,7 +670,7 @@
                 </div>
                 <div class="info-item">
                     <span class="step-num">3</span>
-                    <span>합격 기준 <strong>60점 이상</strong> 달성 여부 자동 채점</span>
+                    <span>합격 기준 <strong>60점 이상 (5문제 이상)</strong> 자동 채점</span>
                 </div>
             </div>
 
@@ -683,7 +683,7 @@
 
                 <div id="custom-panel" class="custom-box hidden">
                     <p class="custom-guide">
-                        아래 형식대로 문제를 붙여넣으면 기본 문제 대신 내 자료로 5문제를 풀 수 있습니다. (빈 줄로 문항 구분)<br>
+                        아래 형식대로 문제를 붙여넣으면 기본 문제 대신 내 자료로 최대 7문제를 풀 수 있습니다. (빈 줄로 문항 구분)<br>
                         <strong>예시 형식:</strong><br>
                         문제: 엔진의 4행정 작동 순서는?<br>
                         1) 흡입-폭발-압축-배기<br>
@@ -720,11 +720,11 @@
             <div class="header-top">
                 <span id="q-category" class="category-tag">자동차 기관</span>
                 <div class="progress-counter">
-                    <strong id="q-current">1</strong> <span>/ <span id="q-total">5</span></span>
+                    <strong id="q-current">1</strong> <span>/ <span id="q-total">7</span></span>
                 </div>
             </div>
             <div class="progress-track">
-                <div id="progress-fill" class="progress-fill" style="width: 20%;"></div>
+                <div id="progress-fill" class="progress-fill" style="width: 14.3%;"></div>
             </div>
         </header>
 
@@ -763,8 +763,8 @@
             <div class="score-box">
                 <div id="pass-badge" class="pass-badge pass">합격 기준 통과</div>
                 <div style="font-size: 16px; color: #cbd5e1; font-weight: 600;">최종 점수 (100점 만점)</div>
-                <div class="score-number"><span id="final-score" style="font-size: 56px; font-weight: 900; margin: 0;">80</span><span>점</span></div>
-                <div class="score-sub"><span id="correct-count">4</span> / <span id="total-count">5</span> 문제 정답</div>
+                <div class="score-number"><span id="final-score" style="font-size: 56px; font-weight: 900; margin: 0;">86</span><span>점</span></div>
+                <div class="score-sub"><span id="correct-count">6</span> / <span id="total-count">7</span> 문제 정답</div>
             </div>
 
             <p id="feedback-text" class="feedback-text">맞춤형 피드백 메시지</p>
@@ -800,7 +800,7 @@
      */
     const defaultQuizData = [
         {
-            category: "자동차 기관",
+            category: "1. 기관 본체·4행정",
             question: "4행정 사이클 가솔린 기관에서 피스톤이 2회 왕복(크랭크축 2회전)하는 동안 이루어지는 올바른 작동 순서는?",
             options: [
                 "흡입 → 폭발 → 압축 → 배기",
@@ -812,19 +812,67 @@
             explanation: "4행정 기관은 실린더 안으로 혼합기를 빨아들이고(흡입) → 피스톤으로 강하게 누른 뒤(압축) → 점화플러그 불꽃으로 터뜨려 동력을 얻고(폭발) → 연소 가스를 밖으로 내보내는(배기) 순서로 작동합니다."
         },
         {
-            category: "자동차 섀시",
+            category: "2. 윤활·냉각 장치",
+            question: "수랭식 자동차 기관에서 냉각수의 온도가 낮을 때는 라디에이터로 가는 통로를 닫아 엔진을 빨리 데워주고, 온도가 높아지면 통로를 열어 냉각수를 순환시키는 부품은?",
+            options: [
+                "워터 펌프 (Water Pump)",
+                "수온 조절기 (Thermostat)",
+                "라디에이터 압력 캡 (Radiator Cap)",
+                "오일 스트레이너 (Oil Strainer)"
+            ],
+            answerIndex: 1,
+            explanation: "수온 조절기(서모스탯)는 냉각수 온도에 따라 자동으로 밸브를 열고 닫아 엔진이 너무 차갑거나(과냉) 너무 뜨겁지(과열) 않고 적정 온도를 유지하도록 조절합니다."
+        },
+        {
+            category: "3. 연료·배기 장치",
+            question: "가솔린 자동차의 배기가스 정화 장치 중, 유해 가스인 일산화탄소(CO), 탄화수소(HC), 질소산화물(NOx) 세 가지를 동시에 산화·환원시켜 무해한 가스로 바꾸는 장치는?",
+            options: [
+                "삼원 촉매 변환기 (Three-Way Catalytic Converter)",
+                "연료 여과기 (Fuel Filter)",
+                "차콜 캐니스터 (Charcoal Canister)",
+                "머플러 (소음기)"
+            ],
+            answerIndex: 0,
+            explanation: "삼원 촉매 변환기는 백금·팔라듐·로듐 같은 촉매 물질을 이용해 3가지 대표 유해 배기가스(CO, HC, NOx)를 물(H₂O), 이산화탄소(CO₂), 질소(N₂)로 정화합니다."
+        },
+        {
+            category: "4. 섀시 동력전달장치",
+            question: "자동차가 커브길을 돌 때 안쪽 바퀴보다 바깥쪽 바퀴의 회전수를 빠르게 조절하여, 타이어가 미끄러지지 않고 부드럽게 선회하도록 돕는 장치는?",
+            options: [
+                "클러치 (Clutch)",
+                "토크 컨버터 (Torque Converter)",
+                "차동 장치 (Differential Gear)",
+                "추진축 (Propeller Shaft)"
+            ],
+            answerIndex: 2,
+            explanation: "코너를 돌 때는 바깥쪽 바퀴가 안쪽 바퀴보다 더 먼 거리를 이동해야 합니다. 차동 장치(디퍼렌셜 기어)가 양쪽 바퀴의 회전수 차이를 자동으로 배분해 줍니다."
+        },
+        {
+            category: "5. 현가·조향 장치",
+            question: "앞바퀴 정렬(휠 얼라인먼트) 요소 중, 자동차를 정면에서 보았을 때 바퀴의 윗부분이 바깥쪽 또는 안쪽으로 기울어진 각도를 무엇이라 하나요?",
+            options: [
+                "토인 (Toe-in)",
+                "캐스터 (Caster)",
+                "캠버 (Camber)",
+                "킹핀 경사각 (Kingpin Inclination)"
+            ],
+            answerIndex: 2,
+            explanation: "정면에서 보았을 때 바퀴 중심선이 수직선과 이루는 각도를 '캠버'라고 합니다. 위쪽이 바깥으로 벌어지면 (+)캠버, 안쪽으로 기울면 (-)캠버이며 타이어 편마모 및 조향 안정성에 큰 영향을 줍니다."
+        },
+        {
+            category: "6. 제동 장치·ABS",
             question: "긴 내리막길에서 풋브레이크를 지나치게 자주 밟아 브레이크 오일이 끓어 기포가 생기고, 페달이 스펀지처럼 푹 꺼지면서 제동력이 상실되는 현상은?",
             options: [
-                "베이퍼 록(Vapor Lock) 현상",
-                "페이드(Fade) 현상",
-                "하이드로 플래닝(Hydroplaning) 현상",
-                "스탠딩 웨이브(Standing Wave) 현상"
+                "베이퍼 록 (Vapor Lock) 현상",
+                "페이드 (Fade) 현상",
+                "하이드로 플래닝 (Hydroplaning) 현상",
+                "스탠딩 웨이브 (Standing Wave) 현상"
             ],
             answerIndex: 0,
             explanation: "마찰열로 브레이크 액이 끓어 배관 속에 기포(증기)가 차면, 페달을 밟아도 기포만 압축되어 유압이 전달되지 않는 '베이퍼 록 현상'이 생깁니다. 내리막길에서는 저단 기어(엔진 브레이크)를 함께 사용해야 합니다."
         },
         {
-            category: "자동차 전기·전자",
+            category: "7. 전기·배터리 장치",
             question: "자동차 납산 배터리의 극판이 잠기도록 채워 넣는 '전해액'의 성분으로 올바른 것은 무엇인가요?",
             options: [
                 "순수한 수돗물",
@@ -834,30 +882,6 @@
             ],
             answerIndex: 2,
             explanation: "자동차용 납산 배터리는 증류수에 순수 황산을 희석한 '묽은 황산'을 전해액으로 사용합니다. 완충전 상태일 때 전해액의 표준 비중은 20℃ 기준 약 1.260~1.280입니다."
-        },
-        {
-            category: "자동차 섀시",
-            question: "앞바퀴 정렬(휠 얼라인먼트) 요소 중, 자동차를 정면에서 보았을 때 바퀴의 윗부분이 바깥쪽 또는 안쪽으로 기울어진 각도를 무엇이라 하나요?",
-            options: [
-                "토인(Toe-in)",
-                "캐스터(Caster)",
-                "캠버(Camber)",
-                "킹핀 경사각(Kingpin Inclination)"
-            ],
-            answerIndex: 2,
-            explanation: "정면에서 보았을 때 바퀴 중심선이 수직선과 이루는 각도를 '캠버'라고 합니다. 위쪽이 바깥으로 벌어지면 (+)캠버, 안쪽으로 기울면 (-)캠버이며 타이어 편마모 및 조향 안정성에 큰 영향을 줍니다."
-        },
-        {
-            category: "안전관리",
-            question: "작업장에서 리프트(Lift)를 이용해 차량을 들어 올린 후 하부 정비 작업을 할 때 지켜야 할 안전수칙으로 가장 올바른 것은?",
-            options: [
-                "작업 시간을 줄이기 위해 안전 잠금장치(록)는 해제해 둔다.",
-                "리프트를 원하는 높이까지 올린 뒤 반드시 안전 잠금장치(세이프티 록)를 걸어 고정한다.",
-                "차량이 올라간 상태에서 시동을 걸고 가속 페달을 힘껏 밟아본다.",
-                "리프트 암(Arm) 받침대는 차체의 플라스틱 커버 부분에 대고 들어 올린다."
-            ],
-            answerIndex: 1,
-            explanation: "유압 호스 파손이나 오일 누유로 리프트가 갑자기 하강하는 중대 사고를 막기 위해, 차량을 들어 올린 후에는 반드시 기계식 안전 잠금장치(세이프티 록)가 걸렸는지 확인한 뒤 하부 작업을 시작해야 합니다."
         }
     ];
 
@@ -973,13 +997,13 @@
             return;
         }
 
-        activeQuizData = parsedQuestions.slice(0, 5);
+        activeQuizData = parsedQuestions.slice(0, 7);
         statusEl.style.color = '#059669';
         statusEl.textContent = `✅ 총 ${activeQuizData.length}문제가 적용되었습니다! 아래 시작 버튼을 눌러주세요.`;
     }
 
     /**
-     * 기본 5문제로 복원
+     * 기본 7문제로 복원
      */
     function resetToDefaultQuiz() {
         activeQuizData = [...defaultQuizData];
@@ -987,7 +1011,7 @@
         const statusEl = document.getElementById('custom-status');
         statusEl.classList.remove('hidden');
         statusEl.style.color = '#2563eb';
-        statusEl.textContent = '🔄 기본 자동차정비기능사 5문제로 복원되었습니다.';
+        statusEl.textContent = '🔄 기본 자동차정비기능사 7문제로 복원되었습니다.';
     }
 
     /**
